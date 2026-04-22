@@ -32,12 +32,11 @@ export default function Index() {
   }
 
   return (
-    <View style={[style.container, { backgroundColor: theme.colors.background }]}>
+    <View
+      style={[style.container, { backgroundColor: theme.colors.background }]}
+    >
       <View style={[style.topo, { backgroundColor: theme.colors.primary }]}>
-        <Pressable
-          style={style.botaoTopo}
-          onPress={() => router.push("/")}
-        >
+        <Pressable style={style.botaoTopo} onPress={() => router.push("/")}>
           <Text style={style.textoBotaoTopo}>Home</Text>
         </Pressable>
 
@@ -59,15 +58,17 @@ export default function Index() {
         <Image source={require("./relogio.png")} style={style.image} />
 
         <View
-          style={[
-            style.acttions,
-            { backgroundColor: theme.colors.surface }
-          ]}
+          style={[style.acttions, { backgroundColor: theme.colors.surface }]}
         >
           <Text style={style.timer}>{formatarTempo(tempo)}</Text>
 
-          <Button  mode="contained" style={[rodando ? style.buttonStop : style.buttonStart,
-              {backgroundColor: rodando ? "#990000" : theme.colors.secondary}]} labelStyle={style.textButton}
+          <Button
+            mode="contained"
+            style={[
+              rodando ? style.buttonStop : style.buttonStart,
+              { backgroundColor: rodando ? "#990000" : theme.colors.secondary },
+            ]}
+            labelStyle={style.textButton}
             onPress={() => {
               setRodando(!rodando);
               setExibeMensagem(true);
@@ -127,7 +128,7 @@ const style = StyleSheet.create({
   image: {
     width: 400,
     height: 400,
-    resizeMode: "contain"
+    resizeMode: "contain",
   },
 
   acttions: {
@@ -137,7 +138,7 @@ const style = StyleSheet.create({
     borderWidth: 2,
     borderColor: "#14448080",
     alignItems: "center",
-    gap: 32
+    gap: 32,
   },
 
   timer: {
@@ -167,5 +168,5 @@ const style = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "center",
     paddingVertical: 10,
-  }
+  },
 });
